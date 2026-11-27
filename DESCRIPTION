@@ -1,0 +1,43 @@
+Package: metromap
+Title: Metro-Style Diagrams for Pathways, Pipelines, and Processes
+Version: 0.1.0
+Authors@R: c(
+    person(given = "Malek", family = "Bennabi", role = c("aut", "cre"),
+           email = "malekbennabi3@gmail.com"),
+    person(given = "James A.", family = "Fellows Yates", role = "cph",
+           comment = "nf-core metro map palette (CC-BY 4.0)"),
+    person(given = "Maxime", family = "Garcia", role = "cph",
+           comment = "nf-core metro map palette (CC-BY 4.0)"),
+    person(given = "Louis Le", family = "Nézet", role = "cph",
+           comment = "nf-core metro map palette (CC-BY 4.0)")
+  )
+Description: Generates publication-ready, RATP and London Underground-inspired
+    metro map diagrams from sequential steps such as metabolic pathways,
+    bioinformatics pipelines, business workflows, and transit networks using
+    'ggplot2'. Automatically detects shared corridors (drawn as parallel
+    offset lines), junction hubs and termini (bold correspondence circles),
+    closed cycles, orthogonal or octilinear branches, and radial or angled
+    station labels. The default color palette and visual conventions (such as
+    file badges and multi-ring station icons) are inspired by nf-core metro map
+    components (CC-BY 4.0, James A. Fellows Yates, Maxime Garcia, Louis Le Nézet).
+License: MIT + file LICENSE
+URL: https://github.com/Malekbennabi3/metromap
+BugReports: https://github.com/Malekbennabi3/metromap/issues
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends:
+    R (>= 4.1.0),
+    dplyr (>= 1.1.0),
+    ggplot2 (>= 3.4.0),
+    grDevices,
+    grid,
+    rlang (>= 1.1.0),
+    stats
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/Needs/website: rmarkdown
+Config/roxygen2/version: 8.1.1

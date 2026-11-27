@@ -1,0 +1,20 @@
+# History files
+.Rhistory
+.RData
+.RDataTmp
+.Ruserdata
+
+# User-specific files
+.Rproj.user/
+*.Rproj
+
+# Package build artifacts
+*.Rcheck/
+*.tar.gz
+*.zip
+*.log
+*.out
+
+# System files
+.DS_Store
+Thumbs.db

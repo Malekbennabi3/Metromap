@@ -1,0 +1,164 @@
+---
+title: "Introduction to metromap"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Introduction to metromap}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 9,
+  fig.height = 6
+)
+```
+
+## Overview
+
+`metromap` transforms ordered sequences—such as metabolic pathways,
+bioinformatics workflows, business processes, or transit lines—into
+RATP / London Underground-style metro maps built with `ggplot2`.
+
+```{r setup}
+library(metromap)
+library(ggplot2)
+```
+
+## Example 1: Isolated Circular Pathway (Krebs Cycle)
+
+Passing `cycle_start = TRUE` highlights the starting metabolite of the cycle
+with a double concentric black circle, while radial labels automatically align
+outside the ring.
+
+```{r circular}
+krebs <- list(
+  Krebs = c(
+    "Oxaloacetate", "Citrate", "Cis-Aconitate", "Isocitrate",
+    "Oxalosuccinate", "alpha-Ketoglutarate", "Succinyl-CoA",
+    "Succinate", "Fumarate", "L-Malate"
+  )
+)
+
+plot_metromap(
+  krebs,
+  layout = "circular",
+  colour = c(Krebs = "#EE0000"),
+  cycle_start = TRUE,
+  title = "Tricarboxylic Acid (Krebs) Cycle"
+)
+```
+
+## Example 2: Hybrid Metabolic Network
+
+When `layout = "hybrid"`, `metromap` separates shared horizontal
+trunks (`Glucose` to `Pyruvate`) with perpendicular normal offsets, drops
+feeders orthogonally to cycles (`Pyruvate -> Acetyl-CoA -> Citrate`), and
+renders shunts (`Isocitrate -> Glyoxylate -> Malate`) as horizontal chords.
+
+```{r hybrid, fig.height = 7}
+pathways <- list(
+  `Anaerobic Glycolysis` = c(
+    "Glucose", "Glucose-6-P", "Fructose-6-P", "Fructose-1,6-bisP",
+    "Glyceraldehyde-3-P", "1,3-Bisphosphoglycerate", "3-Phosphoglycerate",
+    "2-Phosphoglycerate", "Phosphoenolpyruvate", "Pyruvate", "Lactate"
+  ),
+  `Aerobic Glycolysis` = c(
+    "Glucose", "Glucose-6-P", "Fructose-6-P", "Fructose-1,6-bisP",
+    "Glyceraldehyde-3-P", "1,3-Bisphosphoglycerate", "3-Phosphoglycerate",
+    "2-Phosphoglycerate", "Phosphoenolpyruvate", "Pyruvate",
+    "Acetyl-CoA", "Citrate"
+  ),
+  `Krebs Cycle` = c(
+    "Oxaloacetate", "Citrate", "Isocitrate", "alpha-Ketoglutarate",
+    "Succinyl-CoA", "Succinate", "Fumarate", "Malate"
+  ),
+  `Glyoxylate Shunt` = c("Isocitrate", "Glyoxylate", "Malate")
+)
+
+plot_metromap(
+  pathways,
+  layout = "hybrid",
+  colour = c(
+    `Anaerobic Glycolysis` = "#9D26F0",
+    `Aerobic Glycolysis` = "#006400",
+    `Krebs Cycle` = "#EE0000",
+    `Glyoxylate Shunt` = "#FFA500"
+  ),
+  title = "Central Carbon Metabolism"
+)
+```
+
+## Example 3: Diagonal and Vertical Orientations
+
+`plot_metromap()` supports `"horizontal"` (default), `"vertical"`,
+`"diagonal"` (with customizable `angle`), and `"circular"` primitives.
+
+```{r diagonal}
+transit <- list(
+  `Line A` = c("Northgate", "Central", "Midtown", "Harbor"),
+  `Line B` = c("Northgate", "Central", "Midtown", "Airport")
+)
+
+plot_metromap(
+  transit,
+  layout = "diagonal",
+  angle = 30,
+  title = "Diagonal 30-degree Express Corridor"
+)
+```
+
+## Example 4: Bioinformatics Pipeline with File Badges
+
+Using the default `metromap_pal()` palette (inspired by nf-core metro maps,
+CC-BY 4.0) alongside `badges` and multi-ring station `type` icons:
+
+```{r pipeline}
+pipeline_df <- data.frame(
+  line = c(
+    rep("QC", 3),
+    rep("Alignment", 4),
+    rep("Variant Calling", 4)
+  ),
+  station = c(
+    "Raw Reads", "FastQC", "MultiQC",
+    "Raw Reads", "BWA-MEM", "MarkDuplicates", "MultiQC",
+    "Raw Reads", "BWA-MEM", "HaplotypeCaller", "VCF Filter"
+  ),
+  order = c(1, 2, 3, 1, 2, 3, 4, 1, 2, 3, 4),
+  type = c(
+    "double", "standard", "triple",
+    "double", "hub", "standard", "triple",
+    "double", "hub", "standard", "terminus"
+  ),
+  stringsAsFactors = FALSE
+)
+
+plot_metromap(
+  pipeline_df,
+  layout = "horizontal",
+  bend_style = "octilinear",
+  badges = c(
+    `Raw Reads` = "fastq",
+    MarkDuplicates = "bam",
+    `VCF Filter` = "vcf"
+  ),
+  title = "Variant Calling Pipeline"
+)
+```
+
+## Exporting Smooth High-Resolution Metro Maps
+
+Because `metromap` maintains `coord_fixed(ratio = 1, clip = "off")` and
+high-density circular interpolation (`>= 720` points per closed loop), exporting
+with an anti-aliased raster device (`ragg::agg_png` or `type = "cairo"`) or a
+vector graphics device (`svglite`) yields crisp curves and typography:
+
+```r
+p <- plot_metromap(krebs, layout = "circular", cycle_start = TRUE)
+ggplot2::ggsave("krebs_metro.png", p, width = 8, height = 8, dpi = 300,
+                device = ragg::agg_png)
+ggplot2::ggsave("krebs_metro.svg", p, width = 8, height = 8)
+```

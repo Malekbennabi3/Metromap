@@ -1,0 +1,12 @@
+^README\.Rmd$
+^\.github$
+^\.git$
+^\.Rproj\.user$
+^\.RData$
+^\.RDataTmp$
+^\.Rhistory$
+^\.RData\.lock$
+^\.Ruserdata$
+^Package_metro_maps\.Rproj$
+^LICENSE\.md$
+^man/figures$
