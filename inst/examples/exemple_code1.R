@@ -1,16 +1,7 @@
 # ==============================================================================
-# 1. RECOMPILATION & VÉRIFICATION DU PACKAGE (à lancer depuis le projet)
+# 1. CHARGEMENT DU PACKAGE
 # ==============================================================================
-devtools::document()
-devtools::load_all()
-
-# Vérification rapide des tests unitaires et des règles CRAN
-devtools::test()
-devtools::check(cran = TRUE)
-
-# ==============================================================================
-# 2. JEU DE DONNÉES DE TEST (reproduit le cas complet avec mots composés)
-# ==============================================================================
+library(metromap)
 library(ggplot2)
 
 voies_metaboliques <- list(
@@ -53,11 +44,11 @@ print(p)
 # ==============================================================================
 # 4. EXPORT HAUTE DÉFINITION (anti-aliasing parfait)
 # ==============================================================================
-# Export vectoriel (SVG - netteté infinie)
-ggsave("test_metromap.svg", plot = p, width = 11, height = 7)
+# Export vectoriel (SVG - netteté infinie) dans un fichier temporaire
+ggsave(file.path(tempdir(), "test_metromap.svg"), plot = p, width = 11, height = 7)
 
-# Export PNG haute résolution (300 DPI)
-ggsave("test_metromap.png", plot = p, width = 11, height = 7, dpi = 300)
+# Export PNG haute résolution (300 DPI) dans un fichier temporaire
+ggsave(file.path(tempdir(), "test_metromap.png"), plot = p, width = 11, height = 7, dpi = 300)
 
 
 
@@ -74,7 +65,7 @@ mon_tableau <- data.frame(
 plot_metromap(
   data = mon_tableau,
   layout = c(Glycolyse = "linear", Krebs = "circular"),
-  colors = c(Glycolyse = "#3d95fd", Krebs = "#F18046")
+  colour = c(Glycolyse = "#3d95fd", Krebs = "#F18046")
 )
 
 
@@ -99,7 +90,7 @@ t3 <- paste0("etape", 31:38) # Ligne verte + cercle jaune
 p1 <- plot_metromap(
   data   = list(Cercle_Violet = t1),
   layout = c(Cercle_Violet = "circular"),
-  colors = c(Cercle_Violet = "#8A2BE2")
+  colour = c(Cercle_Violet = "#8A2BE2")
 ) +
   ggtitle("Plot 1 : Cercle violet (t1)") +
   theme(plot.title = element_text(face = "bold", hjust = 0.5))
@@ -112,7 +103,7 @@ print(p1)
 p2 <- plot_metromap(
   data   = list(Ligne_Grise = t2),
   layout = c(Ligne_Grise = "linear"),
-  colors = c(Ligne_Grise = "#7F8C8D")
+  colour = c(Ligne_Grise = "#7F8C8D")
 ) +
   ggtitle("Plot 2 : Ligne grise (t2)") +
   theme(plot.title = element_text(face = "bold", hjust = 0.5))
@@ -133,7 +124,7 @@ p3 <- plot_metromap(
     Ligne_Verte  = "linear",
     Cercle_Jaune = "circular"
   ),
-  colors = c(
+  colour = c(
     Ligne_Verte  = "#24B064",
     Cercle_Jaune = "#F1C40F"
   )

@@ -2,7 +2,6 @@
 <!-- badges: start -->
 
 [![R-CMD-check](https://github.com/Malekbennabi3/metromap/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Malekbennabi3/metromap/actions/workflows/R-CMD-check.yaml)
-[![R-CMD-check](https://github.com/Malekbennabi3/metromap/actions/workflows/check-standard.yaml/badge.svg)](https://github.com/Malekbennabi3/metromap/actions/workflows/check-standard.yaml)
 [![Status:
 development](https://img.shields.io/badge/Status-development-orange.svg)](https://github.com/Malekbennabi3/metromap)
 [![License:

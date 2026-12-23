@@ -47,9 +47,9 @@ plot_metromap(df_etapes, layout = "linear")
 library(ggplot2)
 
 # Palette adaptée au daltonisme (viridis)
-plot_metromap(voies) +
+plot_metromap(voies_metaboliques) +
   scale_color_viridis_d(option = "plasma")
 
 # Ou palette RColorBrewer
-plot_metromap(voies) +
+plot_metromap(voies_metaboliques) +
   scale_color_brewer(palette = "Set1")

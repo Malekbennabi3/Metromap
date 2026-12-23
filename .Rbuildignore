@@ -10,3 +10,6 @@
 ^Package_metro_maps\.Rproj$
 ^LICENSE\.md$
 ^man/figures$
+^package_dump_for_llm\.txt$
+^cran-comments\.md$
+(^|/)Rplots\.pdf$

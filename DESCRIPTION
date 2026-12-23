@@ -8,7 +8,7 @@ Authors@R: c(
            comment = "nf-core metro map palette (CC-BY 4.0)"),
     person(given = "Maxime", family = "Garcia", role = "cph",
            comment = "nf-core metro map palette (CC-BY 4.0)"),
-    person(given = "Louis Le", family = "Nézet", role = "cph",
+    person(given = "Louis", family = "Le Nézet", role = "cph",
            comment = "nf-core metro map palette (CC-BY 4.0)")
   )
 Description: Generates publication-ready, RATP and London Underground-inspired
@@ -26,9 +26,10 @@ BugReports: https://github.com/Malekbennabi3/metromap/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends:
-    R (>= 4.1.0),
+    R (>= 4.1.0)
+Imports:
     dplyr (>= 1.1.0),
-    ggplot2 (>= 3.4.0),
+    ggplot2 (>= 4.0.0),
     grDevices,
     grid,
     rlang (>= 1.1.0),

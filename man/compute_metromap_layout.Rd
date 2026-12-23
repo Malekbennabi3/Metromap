@@ -24,8 +24,9 @@ compute_metromap_layout(
 \code{station}, optional \code{order}, \code{type}, \code{color},
 \code{badge}) or a named \code{list} of character vectors.}
 
-\item{layout}{Default topology/orientation (\code{"horizontal"},
-\code{"vertical"}, \code{"diagonal"}, \code{"circular"}, \code{"hybrid"}),
+\item{layout}{Default topology/orientation (\code{"horizontal"};
+\code{"linear"} is accepted as an alias, \code{"vertical"},
+\code{"diagonal"}, \code{"circular"}, \code{"hybrid"}),
 or a named character vector mapping line names to topologies.}
 
 \item{angle}{Numeric angle in degrees used when \code{layout = "diagonal"}
@@ -77,6 +78,7 @@ A list of class \code{"metromap_layout"} with elements:
 \code{x}, \code{y}).}
 \item{lines}{Character vector of line names in display order.}
 \item{line_layouts}{Named character vector of resolved line topologies.}
+\item{data}{Normalized input \code{data.frame} used to compute the layout.}
 }
 }
 \description{

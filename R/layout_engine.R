@@ -6,8 +6,9 @@
 #' @param data A \code{data.frame} or \code{tibble} (columns \code{line},
 #'   \code{station}, optional \code{order}, \code{type}, \code{color},
 #'   \code{badge}) or a named \code{list} of character vectors.
-#' @param layout Default topology/orientation (\code{"horizontal"},
-#'   \code{"vertical"}, \code{"diagonal"}, \code{"circular"}, \code{"hybrid"}),
+#' @param layout Default topology/orientation (\code{"horizontal"};
+#'   \code{"linear"} is accepted as an alias, \code{"vertical"},
+#'   \code{"diagonal"}, \code{"circular"}, \code{"hybrid"}),
 #'   or a named character vector mapping line names to topologies.
 #' @param angle Numeric angle in degrees used when \code{layout = "diagonal"}
 #'   (default \code{45}).
@@ -48,6 +49,7 @@
 #'     \code{x}, \code{y}).}
 #'   \item{lines}{Character vector of line names in display order.}
 #'   \item{line_layouts}{Named character vector of resolved line topologies.}
+#'   \item{data}{Normalized input \code{data.frame} used to compute the layout.}
 #' }
 #'
 #' @export

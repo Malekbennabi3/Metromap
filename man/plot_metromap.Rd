@@ -66,9 +66,10 @@ metromap(
 line's ordered stations.}
 
 \item{layout}{Default orientation or topology: \code{"horizontal"}
-(default), \code{"vertical"}, \code{"diagonal"}, \code{"circular"},
-\code{"hybrid"} (auto-detects cycles, chords, and horizontal trunks), or a
-named character vector mapping individual line names to topologies.}
+(default; \code{"linear"} is accepted as an alias), \code{"vertical"},
+\code{"diagonal"}, \code{"circular"}, \code{"hybrid"} (auto-detects cycles,
+chords, and horizontal trunks), or a named character vector mapping
+individual line names to topologies.}
 
 \item{angle}{Numeric angle in degrees used when \code{layout = "diagonal"}
 (default \code{45}).}
@@ -209,10 +210,10 @@ transit <- list(
 )
 plot_metromap(transit, layout = "diagonal", angle = 30)
 
-# Recommended anti-aliased export (run interactively):
-\dontrun{
-ggplot2::ggsave("metromap.png", p, width = 11, height = 7, dpi = 300,
-                device = ragg::agg_png)
-ggplot2::ggsave("metromap.svg", p, width = 11, height = 7)
+# Export example to a temporary file:
+\donttest{
+out_png <- tempfile(fileext = ".png")
+ggplot2::ggsave(out_png, p, width = 11, height = 7, dpi = 300)
+unlink(out_png)
 }
 }
